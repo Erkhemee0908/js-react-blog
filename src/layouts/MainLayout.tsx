@@ -4,7 +4,7 @@ export default function MainLayout() {
   return (
     <>
       <nav>
-        <Link to="/">Home</Link> | <Link to="/article">Article</Link>
+        <Link to="/">Home</Link>
       </nav>
       <main>
         <Outlet />
