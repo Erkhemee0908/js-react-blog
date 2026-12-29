@@ -15,3 +15,7 @@ export function useArticle(slug: string) {
     `${API}/articles/${encodeURIComponent(slug)}`,
   );
 }
+
+export function useTags() {
+  return useFetch<{ tags: string[] }>(`${API}/tags`);
+}

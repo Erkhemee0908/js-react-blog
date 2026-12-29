@@ -19,6 +19,8 @@ export function useFetch<T>(url: string) {
     async function load() {
       try {
         const res = await fetch(url, { signal: controller.signal });
+        if (res.status === 429)
+          throw new Error('Too many requests. Wait a minute, then reload.');
         if (!res.ok) throw new Error(`Request failed: ${res.status}`);
         const data: T = await res.json();
         setResult({ url, data, error: null });

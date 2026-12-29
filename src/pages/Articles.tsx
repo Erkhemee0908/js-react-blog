@@ -1,60 +1,80 @@
-import { useArticles } from '@/hooks/useArticles';
-import { formatDate } from '@/utils/formatDate';
+import AuthorInfo from '@/components/AuthorInfo';
+import LikeButton from '@/components/LikeButton';
+import Pagination from '@/components/Pagination';
+import TagList from '@/components/TagList';
+import { useArticles, useTags } from '@/hooks/useArticles';
 import { Link, useLocation, useSearchParams } from 'react-router';
 
-const LIMIT = 10;
+const ARTICLE_LIMIT = 3;
+const TAG_LIMIT = 5;
+const CARD = 'rounded-lg border border-gray-400 p-4';
 
 export default function Articles() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
-
   const page = Math.max(1, Math.floor(Number(searchParams.get('page'))) || 1);
-  const { data, loading, error } = useArticles(page, LIMIT);
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return null;
-
-  const totalPages = Math.ceil(data.articlesCount / LIMIT);
+  const { data, loading, error } = useArticles(page, ARTICLE_LIMIT);
+  const { data: tagData } = useTags();
 
   return (
     <>
-      <h1>Articles</h1>
-      <ul>
-        {data.articles.map((article) => (
-          <li key={article.slug}>
-            <Link
-              to={`/articles/${article.slug}`}
-              state={{ from: location.pathname + location.search }}
-            >
-              {article.title}
-            </Link>
-            <p>{article.description}</p>
-            <small>
-              {article.author.username}, {formatDate(article.createdAt)}
-            </small>
-          </li>
+      <section className="bg-brand px-4 py-10 text-center text-white shadow-[inset_0_0_20px_rgba(0,0,0,0.2)] sm:py-12">
+        <h1 className="font-heading text-4xl font-bold underline decoration-1 underline-offset-4 text-shadow-[1px_1px_8px_rgb(0_0_0/0.3)] sm:text-[56px]/16">
+          Realworld Blog
+        </h1>
+        <p className="text-lg sm:text-2xl">A place to share your knowledge.</p>
+      </section>
+
+      <div className="mx-auto mt-5 max-w-208 flex flex-col gap-4 px-4 pb-12">
+        {tagData && (
+          <section className={CARD}>
+            <h2 className="font-heading mb-3 font-bold">Popular tags</h2>
+            <TagList limit={TAG_LIMIT} tags={tagData.tags} />
+          </section>
+        )}
+
+        {loading && <p className="text-center">Loading...</p>}
+        {error && (
+          <p role="alert" className="text-center text-red-600">
+            {error}
+          </p>
+        )}
+
+        {data?.articles.map((article) => (
+          <article
+            key={article.slug}
+            className={`${CARD} sm:px-5  flex flex-col gap-2.5`}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <AuthorInfo article={article} />
+              <LikeButton count={article.favoritesCount} />
+            </div>
+            <div className="flex flex-col gap-4">
+              <h2 className="font-heading text-2xl font-semibold leading-tight sm:text-3xl">
+                <Link
+                  to={`/articles/${article.slug}`}
+                  state={{ from: location.pathname + location.search }}
+                >
+                  {article.title}
+                </Link>
+              </h2>
+              <p className="text-gray-400">{article.description}</p>
+              {article.tagList.length > 0 && <TagList tags={article.tagList} />}
+            </div>
+          </article>
         ))}
-      </ul>
 
-      <button
-        disabled={page <= 1}
-        onClick={() => setSearchParams({ page: String(page - 1) })}
-      >
-        Previous
-      </button>
-
-      <span>
-        {' '}
-        Page {page} of {totalPages}{' '}
-      </span>
-
-      <button
-        disabled={page >= totalPages}
-        onClick={() => setSearchParams({ page: String(page + 1) })}
-      >
-        Next
-      </button>
+        {data && (
+          <Pagination
+            page={page}
+            totalPages={Math.ceil(data.articlesCount / ARTICLE_LIMIT)}
+            onChange={(p) => {
+              setSearchParams({ page: String(p) });
+              window.scrollTo(0, 0);
+            }}
+          />
+        )}
+      </div>
     </>
   );
 }

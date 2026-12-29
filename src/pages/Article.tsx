@@ -1,43 +1,62 @@
+import AuthorInfo from '@/components/AuthorInfo';
+import TagList from '@/components/TagList';
 import { useArticle } from '@/hooks/useArticles';
-import { formatDate } from '@/utils/formatDate';
 import Markdown from 'react-markdown';
-import { Link, useLocation, useParams } from 'react-router';
+import { useParams } from 'react-router';
+// import { Link, useLocation, useParams } from 'react-router';
 
 export default function Article() {
   const { slug = '' } = useParams();
   const { data, loading, error } = useArticle(slug);
-
-  const location = useLocation();
-  const backTo = location.state?.from ?? '/articles';
+  // const location = useLocation();
+  // const backTo = location.state?.from ?? '/articles';
+  const article = data?.article;
 
   return (
-    <>
-      <Link to={backTo}>← Back to articles</Link>
-      {loading && <p>Loading...</p>}
-      {error && <p role="alert">{error}</p>}
+    <div className="flex flex-col gap-2.5 justify-start py-29.5">
+      <section className="bg-dark px-4 py-10 text-white sm:py-12">
+        <div className="mx-auto max-w-195 flex flex-col gap-2.5 ">
+          {/* <Link to={backTo} className="text-sm text-gray-300">
+            ← Back to articles
+          </Link> */}
+          {article && (
+            <>
+              <h1 className="font-heading text-3xl font-bold leading-tight sm:text-5xl">
+                {article.title}
+              </h1>
+              <AuthorInfo article={article} />
+            </>
+          )}
+        </div>
+      </section>
 
-      {data && (
-        <article>
-          <h1>{data.article.title}</h1>
-          <p>
-            {data.article.author.username}, {formatDate(data.article.createdAt)}
+      <div className="mx-auto max-w-195 px-4 pt-6 flex flex-col gap-6">
+        {loading && <p>Loading...</p>}
+        {error && (
+          <p role="alert" className="text-red-600">
+            {error}
           </p>
-          <button type="button" disabled>
-            ♡ {data.article.favoritesCount}
-          </button>
-          <br />
-          <br />
-          <div className="prose">
-            <Markdown>{data.article.body}</Markdown>
-          </div>
-          <br />
-          <ul>
-            {data.article.tagList.map((tag) => (
-              <li key={tag}>#{tag}</li>
-            ))}
-          </ul>
-        </article>
-      )}
-    </>
+        )}
+
+        {article && (
+          <>
+            <div className="prose max-w-none ">
+              <Markdown>{article.body}</Markdown>
+            </div>
+            <TagList tags={article.tagList} />
+            <div className="flex flex-wrap items-center justify-center gap-4 py-5.5">
+              <AuthorInfo article={article} />
+              <button
+                type="button"
+                disabled
+                className="bg-brand rounded-lg px-4 py-2 text-xs text-white"
+              >
+                Favorite article
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
