@@ -1,4 +1,7 @@
+import { ApiError } from '@/api/auth';
+import { useAuth } from '@/hooks/useAuth';
 import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useNavigate } from 'react-router';
 
 type SignUpValues = {
   username: string;
@@ -11,11 +14,15 @@ type SignUpValues = {
 const INPUT =
   'h-12 w-full rounded-lg border border-gray px-6 placeholder:text-gray focus-visible:outline-2 focus-visible:outline-brand aria-invalid:border-red-600';
 const ERROR = 'mt-1 text-sm text-red-600';
+const SERVER_FIELDS = ['username', 'email', 'password'] as const;
 
 export default function SignUp() {
+  const { signUp } = useAuth();
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignUpValues>({
     defaultValues: {
@@ -27,11 +34,32 @@ export default function SignUp() {
     },
   });
 
-  const onSubmit: SubmitHandler<SignUpValues> = ({
+  const onSubmit: SubmitHandler<SignUpValues> = async ({
     username,
     email,
     password,
-  }) => console.log({ username, email, password });
+  }) => {
+    try {
+      await signUp({ username, email, password });
+      navigate('/');
+    } catch (err) {
+      const serverErrors = err instanceof ApiError ? err.errors : {};
+      let shown = false;
+
+      for (const field of SERVER_FIELDS) {
+        const message = serverErrors[field];
+        if (!message) continue;
+        setError(field, {
+          message: `${field} ${[message].flat().join(', ')}`,
+        });
+        shown = true;
+      }
+
+      if (!shown) {
+        setError('root', { message: 'Sign up failed. Please try again.' });
+      }
+    }
+  };
 
   return (
     <div className="mx-auto max-w-lg px-4 pt-12 pb-12 sm:pt-26">
@@ -173,6 +201,12 @@ export default function SignUp() {
             </p>
           )}
         </div>
+
+        {errors.root && (
+          <p role="alert" className={ERROR}>
+            {errors.root.message}
+          </p>
+        )}
 
         <button
           type="submit"
