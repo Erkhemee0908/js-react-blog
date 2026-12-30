@@ -14,14 +14,14 @@ export default function Article() {
 
   return (
     <div className="flex flex-col gap-2.5 justify-start py-29.5">
-      <section className="bg-dark py-10 text-white sm:py-12 px-2.5 sm:px-0">
-        <div className="mx-auto max-w-195 flex flex-col gap-2.5 sm:px-2.5 ">
+      <section className="bg-dark py-10 text-white sm:py-14.5 px-2.5 sm:px-0">
+        <div className="mx-auto max-w-195 flex flex-col gap-2.5 sm:px-2.5">
           {/* <Link to={backTo} className="text-sm text-gray-300">
             ← Back to articles
           </Link> */}
           {article && (
             <>
-              <h1 className="font-heading text-3xl font-bold leading-tight sm:text-5xl">
+              <h1 className="font-heading text-3xl font-bold leading-tight sm:text-[46px] sm:leading-10">
                 {article.title}
               </h1>
               <AuthorInfo article={article} />

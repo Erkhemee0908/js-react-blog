@@ -50,7 +50,7 @@ export default function Articles() {
               <LikeButton count={article.favoritesCount} />
             </div>
             <div className="flex flex-col gap-4">
-              <h2 className="font-heading text-2xl font-semibold leading-tight sm:text-3xl">
+              <h2 className="font-heading text-2xl font-semibold leading-tight sm:text-[32px]">
                 <Link
                   to={`/articles/${article.slug}`}
                   state={{ from: location.pathname + location.search }}
