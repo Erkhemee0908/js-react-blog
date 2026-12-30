@@ -12,8 +12,8 @@ type SignUpValues = {
 };
 
 const INPUT =
-  'h-12 w-full rounded-lg border border-gray px-6 placeholder:text-gray focus-visible:outline-2 focus-visible:outline-brand aria-invalid:border-red-600';
-const ERROR = 'mt-1 text-sm text-red-600';
+  'h-12 w-full rounded-lg border border-gray px-6 placeholder:text-gray focus-visible:outline-2 focus-visible:outline-brand aria-invalid:border-warning';
+const ERROR = 'mt-1 text-sm text-warning';
 const SERVER_FIELDS = ['username', 'email', 'password'] as const;
 
 export default function SignUp() {
