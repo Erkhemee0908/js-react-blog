@@ -1,6 +1,28 @@
 import { Link, Outlet } from 'react-router';
+import { useAuth } from '@/hooks/useAuth';
+import newPostIcon from '@/assets/new-post.svg';
+import settingsIcon from '@/assets/settings.svg';
+import userIcon from '@/assets/user.svg';
+
+type NavItem = { to: string; label: string; icon?: string };
+
+const guestLinks: NavItem[] = [
+  { to: '/', label: 'Home' },
+  { to: '/sign-in', label: 'Sign In' },
+  { to: '/sign-up', label: 'Sign Up' },
+];
+
+const userLinks: NavItem[] = [
+  { to: '/', label: 'Home' },
+  { to: '/new-article', label: 'New Post', icon: newPostIcon },
+  { to: '/settings', label: 'Settings', icon: settingsIcon },
+  { to: '/profile', label: 'Profile', icon: userIcon },
+];
 
 export default function MainLayout() {
+  const { user, loading } = useAuth();
+  const links = user ? userLinks : guestLinks;
+
   return (
     <div className="text-dark min-h-screen font-sans">
       <header className="border-b border-gray-200">
@@ -8,17 +30,20 @@ export default function MainLayout() {
           <Link to="/" className="font-heading text-brand text-2xl font-bold">
             Realworld Blog
           </Link>
-          <div className="flex gap-2">
-            <Link to="/">
-              <span className="py-2 px-1">Home</span>
-            </Link>
-            <Link to="/">
-              <span className="py-2 px-1">Sign In</span>
-            </Link>
-            <Link to="/">
-              <span className="py-2 px-1">Sign Up</span>
-            </Link>
-          </div>
+          {!loading && (
+            <div className="flex gap-2">
+              {links.map(({ to, label, icon }) => (
+                <Link
+                  key={label}
+                  to={to}
+                  className="flex items-center gap-[6.5px] px-1 py-2"
+                >
+                  {icon && <img src={icon} alt="" className="size-6" />}
+                  {label}
+                </Link>
+              ))}
+            </div>
+          )}
         </nav>
       </header>
       <main>
