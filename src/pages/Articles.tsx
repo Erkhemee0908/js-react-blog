@@ -7,7 +7,7 @@ import { Link, useLocation, useSearchParams } from 'react-router';
 
 const ARTICLE_LIMIT = 3;
 const TAG_LIMIT = 5;
-const CARD = 'rounded-lg border border-gray-400 p-4';
+const CARD = 'rounded-lg border border-gray p-4';
 
 export default function Articles() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -58,7 +58,7 @@ export default function Articles() {
                   {article.title}
                 </Link>
               </h2>
-              <p className="text-gray-400">{article.description}</p>
+              <p className="text-gray">{article.description}</p>
               {article.tagList.length > 0 && <TagList tags={article.tagList} />}
             </div>
           </article>

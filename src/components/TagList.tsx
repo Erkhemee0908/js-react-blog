@@ -10,7 +10,7 @@ export default function TagList({
       {tags.slice(0, limit).map((tag) => (
         <li
           key={tag}
-          className="rounded-lg border border-gray-400 px-4 text-xs font-semibold leading-5 text-gray-400"
+          className="rounded-lg border border-gray px-4 text-xs font-semibold leading-5 text-gray"
         >
           {tag}
         </li>

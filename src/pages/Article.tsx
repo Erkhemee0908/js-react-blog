@@ -40,7 +40,7 @@ export default function Article() {
 
         {article && (
           <>
-            <div className="prose max-w-none ">
+            <div className="prose max-w-none [--tw-prose-body:var(--color-dark)]">
               <Markdown>{article.body}</Markdown>
             </div>
             {article.tagList.length > 0 && <TagList tags={article.tagList} />}

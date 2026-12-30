@@ -14,7 +14,7 @@ export default function AuthorInfo({ article }: { article: Article }) {
       )}
       <div className="leading-tight">
         <p className="text-brand font-semibold text-base">{username}</p>
-        <p className="text-xs text-gray-400">{formatDate(article.createdAt)}</p>
+        <p className="text-xs text-gray">{formatDate(article.createdAt)}</p>
       </div>
     </div>
   );
