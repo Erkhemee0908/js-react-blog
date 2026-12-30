@@ -1,21 +1,15 @@
 import type { ArticleResponse, ArticlesResponse } from '@/types/article';
+import { articlesUrl, articleUrl, tagsUrl } from '@api/articles';
 import { useFetch } from '@hooks/useFetch';
 
-const API = 'https://realworld.habsida.net/api';
-
 export function useArticles(page: number, limit = 10) {
-  const offset = (page - 1) * limit;
-  return useFetch<ArticlesResponse>(
-    `${API}/articles?limit=${limit}&offset=${offset}`,
-  );
+  return useFetch<ArticlesResponse>(articlesUrl(page, limit));
 }
 
 export function useArticle(slug: string) {
-  return useFetch<ArticleResponse>(
-    `${API}/articles/${encodeURIComponent(slug)}`,
-  );
+  return useFetch<ArticleResponse>(articleUrl(slug));
 }
 
 export function useTags() {
-  return useFetch<{ tags: string[] }>(`${API}/tags`);
+  return useFetch<{ tags: string[] }>(tagsUrl);
 }
