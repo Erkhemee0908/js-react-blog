@@ -38,3 +38,14 @@ export const deleteArticle = (token: string, slug: string) =>
     { method: 'DELETE' },
     token,
   );
+
+export const updateArticle = (
+  token: string,
+  slug: string,
+  article: ArticleInput,
+) =>
+  request<ArticleResponse>(
+    `/articles/${encodeURIComponent(slug)}`,
+    { method: 'PUT', body: JSON.stringify({ article }) },
+    token,
+  );

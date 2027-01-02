@@ -9,6 +9,7 @@ import UserSettings from '@/pages/UserSettings';
 import { Route, Routes } from 'react-router';
 import NewArticle from '@/pages/NewArticle';
 import PrivateRoute from '@/routes/PrivateRoute';
+import EditArticle from '@/pages/EditArticle';
 
 export default function AppRoutes() {
   return (
@@ -24,9 +25,10 @@ export default function AppRoutes() {
 
         <Route path="profile" element={<Profile />} />
         <Route path="profile/:username" element={<Profile />} />
-        <Route element={<PrivateRoute />}>
+        <Route element={<PrivateRoute redirectTo="/" />}>
           <Route path="settings" element={<UserSettings />} />
           <Route path="new-article" element={<NewArticle />} />
+          <Route path="articles/:slug/edit" element={<EditArticle />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
