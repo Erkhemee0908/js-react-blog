@@ -49,3 +49,10 @@ export const updateArticle = (
     { method: 'PUT', body: JSON.stringify({ article }) },
     token,
   );
+
+export const setFavorite = (token: string, slug: string, favorite: boolean) =>
+  request<ArticleResponse>(
+    `/articles/${encodeURIComponent(slug)}/favorite`,
+    { method: favorite ? 'POST' : 'DELETE' },
+    token,
+  );

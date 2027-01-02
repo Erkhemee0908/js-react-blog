@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 
 interface Result<T> {
-  url: string;
+  key: string;
   data: T | null;
   error: string | null;
 }
 
-export function useFetch<T>(url: string) {
+export function useFetch<T>(url: string, token?: string) {
+  const key = `${token ?? ''} ${url}`;
   const [result, setResult] = useState<Result<T>>({
-    url: '',
+    key: '',
     data: null,
     error: null,
   });
@@ -18,24 +19,27 @@ export function useFetch<T>(url: string) {
 
     async function load() {
       try {
-        const res = await fetch(url, { signal: controller.signal });
+        const res = await fetch(url, {
+          signal: controller.signal,
+          headers: token ? { Authorization: `Token ${token}` } : undefined,
+        });
         if (res.status === 429)
           throw new Error('Too many requests. Wait a minute, then reload.');
         if (!res.ok) throw new Error(`Request failed: ${res.status}`);
         const data: T = await res.json();
-        setResult({ url, data, error: null });
+        setResult({ key, data, error: null });
       } catch (err) {
         if (controller.signal.aborted) return;
         const message = err instanceof Error ? err.message : 'Unknown error';
-        setResult({ url, data: null, error: message });
+        setResult({ key, data: null, error: message });
       }
     }
 
     load();
     return () => controller.abort();
-  }, [url]);
+  }, [url, token, key]);
 
-  const loading = result.url !== url;
+  const loading = result.key !== key;
 
   return {
     data: loading ? null : result.data,

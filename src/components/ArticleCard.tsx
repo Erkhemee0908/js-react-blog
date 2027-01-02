@@ -11,7 +11,7 @@ export default function ArticleCard({ article }: { article: Article }) {
     <article className="border-gray flex flex-col gap-2.5 rounded-lg border p-4 sm:px-5">
       <div className="flex items-center justify-between gap-3">
         <AuthorInfo article={article} />
-        <LikeButton count={article.favoritesCount} />
+        <LikeButton article={article} />
       </div>
       <div className="flex flex-col gap-4">
         <h2 className="font-heading text-2xl font-semibold leading-tight sm:text-[32px]">

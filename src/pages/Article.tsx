@@ -1,4 +1,5 @@
 import AuthorInfo from '@/components/AuthorInfo';
+import LikeButton from '@/components/LikeButton';
 import TagList from '@/components/TagList';
 import { useArticle } from '@/hooks/useArticles';
 import Markdown from 'react-markdown';
@@ -47,13 +48,7 @@ export default function Article() {
               {user?.username === article.author.username ? (
                 <ArticleActions slug={article.slug} token={user.token} />
               ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="bg-brand rounded-lg px-4 py-2 text-xs text-white"
-                >
-                  Favorite article
-                </button>
+                <LikeButton key={article.slug} article={article} full />
               )}
             </div>
           </>
