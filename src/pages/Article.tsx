@@ -15,7 +15,7 @@ export default function Article() {
   return (
     <div className="flex flex-col gap-2.5 justify-start py-29.5">
       <section className="bg-dark py-10 text-white sm:py-14.5 px-2.5 sm:px-0">
-        <div className="mx-auto max-w-195 flex flex-col gap-2.5 sm:px-2.5">
+        <div className="mx-auto max-w-195 flex flex-col gap-2.5 ">
           {/* <Link to={backTo} className="text-sm text-gray-300">
             ← Back to articles
           </Link> */}
@@ -30,7 +30,7 @@ export default function Article() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-195 px-4 pt-6 flex flex-col w-full gap-6">
+      <div className="mx-auto max-w-195 pt-6 flex flex-col w-full gap-6 px-4 sm:px-1.5">
         {loading && <p>Loading...</p>}
         {error && (
           <p role="alert" className="text-red-600">
