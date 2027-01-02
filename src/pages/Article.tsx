@@ -3,11 +3,15 @@ import TagList from '@/components/TagList';
 import { useArticle } from '@/hooks/useArticles';
 import Markdown from 'react-markdown';
 import { useParams } from 'react-router';
+import ArticleActions from '@/components/ArticleActions';
+import { useAuth } from '@/hooks/useAuth';
 
 export default function Article() {
   const { slug = '' } = useParams();
   const { data, loading, error } = useArticle(slug);
   const article = data?.article;
+
+  const { user } = useAuth();
 
   return (
     <div className="flex flex-col gap-2.5 justify-start py-29.5">
@@ -40,13 +44,17 @@ export default function Article() {
             {article.tagList.length > 0 && <TagList tags={article.tagList} />}
             <div className="flex flex-wrap items-center justify-center gap-4 py-5.5">
               <AuthorInfo article={article} />
-              <button
-                type="button"
-                disabled
-                className="bg-brand rounded-lg px-4 py-2 text-xs text-white"
-              >
-                Favorite article
-              </button>
+              {user?.username === article.author.username ? (
+                <ArticleActions slug={article.slug} token={user.token} />
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="bg-brand rounded-lg px-4 py-2 text-xs text-white"
+                >
+                  Favorite article
+                </button>
+              )}
             </div>
           </>
         )}

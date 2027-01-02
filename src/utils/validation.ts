@@ -25,3 +25,7 @@ export const emailRules = {
 };
 
 export const passwordLength = lengthRules('Password', 6, 40);
+
+export const requiredText = (label: string) => ({
+  validate: (value: string) => value.trim() !== '' || `${label} is required`,
+});

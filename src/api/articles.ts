@@ -1,4 +1,6 @@
-import { API } from '@api/client';
+import type { ArticleInput, ArticleResponse } from '@/types/article';
+import { API, request } from '@api/client';
+
 export type ArticleFilter = Record<string, string>;
 
 export function articlesUrl(
@@ -22,3 +24,17 @@ export const tagsUrl = `${API}/tags`;
 
 export const profileUrl = (username: string) =>
   `${API}/profiles/${encodeURIComponent(username)}`;
+
+export const createArticle = (token: string, article: ArticleInput) =>
+  request<ArticleResponse>(
+    '/articles',
+    { method: 'POST', body: JSON.stringify({ article }) },
+    token,
+  );
+
+export const deleteArticle = (token: string, slug: string) =>
+  request<null>(
+    `/articles/${encodeURIComponent(slug)}`,
+    { method: 'DELETE' },
+    token,
+  );

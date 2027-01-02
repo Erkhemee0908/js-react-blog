@@ -27,3 +27,8 @@ export interface ArticleResponse {
 export interface ProfileResponse {
   profile: Article['author'];
 }
+
+export type ArticleInput = Pick<
+  Article,
+  'title' | 'description' | 'body' | 'tagList'
+>;

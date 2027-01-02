@@ -7,6 +7,8 @@ import SignIn from '@/pages/SignIn';
 import SignUp from '@/pages/SignUp';
 import UserSettings from '@/pages/UserSettings';
 import { Route, Routes } from 'react-router';
+import NewArticle from '@/pages/NewArticle';
+import PrivateRoute from '@/routes/PrivateRoute';
 
 export default function AppRoutes() {
   return (
@@ -19,9 +21,13 @@ export default function AppRoutes() {
         </Route>
         <Route path="sign-up" element={<SignUp />} />
         <Route path="sign-in" element={<SignIn />} />
-        <Route path="settings" element={<UserSettings />} />
+
         <Route path="profile" element={<Profile />} />
         <Route path="profile/:username" element={<Profile />} />
+        <Route element={<PrivateRoute />}>
+          <Route path="settings" element={<UserSettings />} />
+          <Route path="new-article" element={<NewArticle />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
