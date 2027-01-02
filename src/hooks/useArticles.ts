@@ -1,9 +1,15 @@
+import {
+  articlesUrl,
+  articleUrl,
+  tagsUrl,
+  type ArticleFilter,
+} from '@/api/articles';
 import type { ArticleResponse, ArticlesResponse } from '@/types/article';
-import { articlesUrl, articleUrl, tagsUrl } from '@api/articles';
+
 import { useFetch } from '@hooks/useFetch';
 
-export function useArticles(page: number, limit = 10) {
-  return useFetch<ArticlesResponse>(articlesUrl(page, limit));
+export function useArticles(page: number, limit = 10, filter?: ArticleFilter) {
+  return useFetch<ArticlesResponse>(articlesUrl(page, limit, filter));
 }
 
 export function useArticle(slug: string) {

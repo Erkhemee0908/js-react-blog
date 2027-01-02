@@ -23,3 +23,7 @@ export interface ArticlesResponse {
 export interface ArticleResponse {
   article: Article;
 }
+
+export interface ProfileResponse {
+  profile: Article['author'];
+}
