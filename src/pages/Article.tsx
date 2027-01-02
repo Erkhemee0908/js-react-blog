@@ -3,22 +3,16 @@ import TagList from '@/components/TagList';
 import { useArticle } from '@/hooks/useArticles';
 import Markdown from 'react-markdown';
 import { useParams } from 'react-router';
-// import { Link, useLocation, useParams } from 'react-router';
 
 export default function Article() {
   const { slug = '' } = useParams();
   const { data, loading, error } = useArticle(slug);
-  // const location = useLocation();
-  // const backTo = location.state?.from ?? '/articles';
   const article = data?.article;
 
   return (
     <div className="flex flex-col gap-2.5 justify-start py-29.5">
       <section className="bg-dark py-10 text-white sm:py-14.5 px-2.5 sm:px-0">
         <div className="mx-auto max-w-195 flex flex-col gap-2.5 ">
-          {/* <Link to={backTo} className="text-sm text-gray-300">
-            ← Back to articles
-          </Link> */}
           {article && (
             <>
               <h1 className="font-heading text-3xl font-bold leading-tight sm:text-[46px] sm:leading-10">

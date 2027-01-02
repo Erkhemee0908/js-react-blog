@@ -1,49 +1,35 @@
 import type {
-  ServerErrors,
   SignInData,
   SignUpData,
   UpdateUserData,
   User,
 } from '@/types/user';
-import { API } from './client';
+import { request } from './client';
 
-export class ApiError extends Error {
-  status: number;
-  errors: ServerErrors;
-
-  constructor(status: number, errors: ServerErrors) {
-    super(`Request failed: ${status}`);
-    this.status = status;
-    this.errors = errors;
-  }
-}
-
-async function request(
+async function userRequest(
   path: string,
-  options: RequestInit = {},
+  options?: RequestInit,
   token?: string,
 ) {
-  const res = await fetch(`${API}${path}`, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token && { Authorization: `Token ${token}` }),
-    },
-  });
-
-  const data = await res.json().catch(() => null);
-  if (!res.ok) throw new ApiError(res.status, data?.errors ?? {});
-  return (data as { user: User }).user;
+  const data = await request<{ user: User }>(path, options, token);
+  return data.user;
 }
 
 export const registerUser = (user: SignUpData) =>
-  request('/users', { method: 'POST', body: JSON.stringify({ user }) });
+  userRequest('/users', { method: 'POST', body: JSON.stringify({ user }) });
 
 export const loginUser = (user: SignInData) =>
-  request('/users/login', { method: 'POST', body: JSON.stringify({ user }) });
+  userRequest('/users/login', {
+    method: 'POST',
+    body: JSON.stringify({ user }),
+  });
 
 export const getCurrentUser = (token: string, signal?: AbortSignal) =>
-  request('/user', { signal }, token);
+  userRequest('/user', { signal }, token);
 
 export const putUser = (token: string, user: UpdateUserData) =>
-  request('/user', { method: 'PUT', body: JSON.stringify({ user }) }, token);
+  userRequest(
+    '/user',
+    { method: 'PUT', body: JSON.stringify({ user }) },
+    token,
+  );

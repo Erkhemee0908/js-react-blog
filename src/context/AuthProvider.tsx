@@ -1,16 +1,11 @@
-import {
-  ApiError,
-  getCurrentUser,
-  loginUser,
-  putUser,
-  registerUser,
-} from '@/api/auth';
+import { getCurrentUser, loginUser, putUser, registerUser } from '@/api/auth';
 import type {
   SignInData,
   SignUpData,
   UpdateUserData,
   User,
 } from '@/types/user';
+import { ApiError } from '@/api/client';
 import { useEffect, useState, type ReactNode } from 'react';
 import { AuthContext } from './AuthContext';
 
